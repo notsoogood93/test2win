@@ -1,0 +1,160 @@
+/* ============================================================
+   Prototype Forge — Design Tokens
+   Copy into app/globals.css (after Tailwind import).
+   Dark-first, one accent. Swap --accent-* for another family if
+   the brief calls for it (see comments).
+   ============================================================ */
+
+:root {
+  /* ---- Accent family: TEAL-CYAN (alternates: violet / amber / emerald / rose / blue) ---- */
+  --accent-300: #5eead4;
+  --accent-400: #2dd4bf;
+  --accent-500: #14b8a6;
+  --accent-600: #0d9488;
+  --accent-glow: rgba(94, 234, 212, 0.14);
+
+  /* ---- Neutrals (cool dark) ---- */
+  --bg: #070b16;            /* page background — never #000 */
+  --bg-elev: #0d1529;       /* raised surfaces */
+  --panel: #101a33;         /* cards */
+  --line: #1e2a4a;          /* borders */
+  --line-soft: rgba(30, 42, 74, 0.65);
+
+  --ink: #e9edf9;           /* primary text — never #fff */
+  --muted: #94a0c2;         /* secondary text */
+  --dim: #6b7699;           /* tertiary text */
+
+  /* ---- Semantic ---- */
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #fb7185;
+
+  /* ---- Type ---- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;   /* optional accent — remove if unused */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---- Radius (one system) ---- */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  /* ---- Shadow (one tier + hover tier) ---- */
+  --shadow-1: 0 1px 2px rgba(0,0,0,.18), 0 8px 24px -12px rgba(0,0,0,.45);
+  --shadow-2: 0 2px 4px rgba(0,0,0,.22), 0 16px 40px -16px rgba(0,0,0,.55);
+
+  /* ---- Spacing (4px base) ---- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  /* ---- Layout ---- */
+  --container: 1120px;
+  --section-pad: clamp(48px, 8vw, 96px);
+  --header-h: 64px;
+}
+
+/* ---- Tailwind v4 bridge (optional — makes tokens usable as bg-panel, text-muted, etc.) ---- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-pill: var(--r-pill);
+  --shadow-1: var(--shadow-1);
+  --shadow-2: var(--shadow-2);
+}
+
+/* ---- Base ---- */
+html { color-scheme: dark; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page container — equal left/right edges at every width */
+.pf-container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+/* Section rhythm */
+.pf-section { padding-block: var(--section-pad); }
+
+/* Type utilities */
+.pf-h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.pf-h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.pf-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-300);
+}
+.pf-muted { color: var(--muted); }
+.pf-dim { color: var(--dim); }
+.pf-num { font-variant-numeric: tabular-nums; }
+
+/* Accent helpers */
+.pf-grad {
+  background: linear-gradient(92deg, var(--accent-300), var(--accent-400) 45%, var(--ink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Card */
+.pf-card {
+  background: linear-gradient(180deg, var(--panel), var(--bg-elev));
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.pf-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); border-color: var(--accent-600); }
+
+/* Focus ring — accent, visible */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-400);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Motion safety — respect users who reduce motion (GSAP code must also check) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}

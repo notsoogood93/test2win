@@ -1,0 +1,5 @@
+{
+  "summary:seed-1": "REPLACE ME — run the real AI chain once while quota is fresh, paste its best answer here. Used when DEMO_MODE=true so rate limits can never kill the demo.",
+  "summary:seed-2": "REPLACE ME — second precomputed answer for demo scenario 2.",
+  "chat:welcome": "REPLACE ME — the canned opening answer for your demo persona's first question."
+}
